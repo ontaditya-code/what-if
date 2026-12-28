@@ -2,6 +2,8 @@
 
 Change one thing and see what could happen next. What if? turns a question such as "What if college tuition rose by 20%?" into a map of causes and effects that you can explore.
 
+**[Try it online](https://ontaditya-code.github.io/what-if/)**. The online version uses the built-in scenarios and templates, not AI.
+
 ![A map of what could follow from a tuition increase](docs/scenario.png)
 
 - **Built-in scenarios** about transport, water, energy, education and more.
