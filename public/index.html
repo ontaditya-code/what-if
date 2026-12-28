@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Change one thing and explore what could follow. An interactive map of causes and effects." />
+  <title>What if? A map of causes and effects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="page-landing" class="page active">
+    <div class="landing">
+      <header class="masthead">
+        <span class="wordmark">What if?</span>
+        <a href="#scenarios">Scenarios</a>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-text">
+            <h1>Change one thing, see what follows</h1>
+            <p>Every decision sets off others. Pick a question, follow its effects from box to box, then move the assumptions and watch the map change.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary" id="btn-explore">Choose a scenario</button>
+              <button type="button" class="btn-quiet" id="btn-own">Ask your own</button>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <figcaption id="hero-caption"></figcaption>
+            <div class="sliders" id="hero-sliders"></div>
+            <div class="map" id="hero-map"><svg class="connectors" aria-hidden="true"></svg></div>
+          </figure>
+        </section>
+
+        <section class="scenarios" id="scenarios">
+          <h2>Scenarios</h2>
+          <div class="scenario-list" id="cards-grid"></div>
+        </section>
+
+        <section class="ask">
+          <h2><label for="custom-input">Ask your own</label></h2>
+          <div class="ask-row">
+            <span aria-hidden="true">What if</span>
+            <input type="text" id="custom-input" placeholder="schools started at 10 AM" maxlength="80" />
+            <button type="button" class="btn-primary" id="btn-custom">Map it</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>What if? shows possible effects using simple assumptions. It is a thinking tool, not a scientific forecast.</footer>
+    </div>
+  </div>
+
+  <div id="page-sim" class="page" inert>
+    <header class="sim-bar">
+      <button type="button" class="btn-quiet" id="btn-back">Back</button>
+      <h1 id="sim-scenario-label"></h1>
+    </header>
+    <div class="sliders" id="assumptions-bar"></div>
+    <p class="notice" id="sim-notice" role="status"></p>
+    <div class="map" id="graph-area"><svg class="connectors" aria-hidden="true"></svg></div>
+
+    <aside class="panel" id="detail-panel" role="dialog" aria-label="Details" inert>
+      <button type="button" class="btn-quiet" id="panel-close">Close</button>
+      <div id="panel-content"></div>
+    </aside>
+  </div>
+
+  <div id="ai-loading-overlay" class="loading" aria-hidden="true">
+    <div role="status">
+      <p class="loading-title">Drawing your map</p>
+      <p id="ai-loading-sub"></p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

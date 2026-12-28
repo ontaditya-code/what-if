@@ -1,0 +1,132 @@
+/* What if? Ink on paper, with one accent that marks effects getting stronger. */
+
+:root {
+  --paper: #f7f4ee;
+  --card: #fdfbf7;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --ink-2: #5e554a;
+  --ink-3: #736a5e;
+  --line: rgba(31, 27, 22, 0.14);
+  --accent: #b93815;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 16px/24px var(--sans); background: var(--paper); color: var(--ink); overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.page { position: fixed; inset: 0; overflow: hidden auto; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease); }
+.page.active { opacity: 1; visibility: visible; }
+
+/* ---------- buttons ---------- */
+.btn-primary, .btn-quiet { height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid transparent; font-weight: 500; white-space: nowrap; transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: #3a332b; }
+.btn-quiet { background: transparent; border-color: var(--line); }
+.btn-quiet:hover { background: var(--raised); }
+.btn-primary:active, .btn-quiet:active { transform: scale(0.98); }
+
+/* ---------- landing ---------- */
+.landing { max-width: 1200px; margin: 0 auto; padding: 0 32px 48px; }
+.masthead { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+.wordmark { font: 500 20px/1 var(--serif); }
+.masthead a { color: var(--ink-2); text-decoration: none; padding: 8px 0; }
+.masthead a:hover { color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; padding: 24px 0 96px; }
+.hero h1 { font: 400 64px/1.05 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+.hero-text p { margin: 24px 0 32px; max-width: 32rem; font-size: 18px; line-height: 28px; color: var(--ink-2); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-figure { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.hero-figure figcaption { padding: 20px 24px 0; font: 500 20px/28px var(--serif); }
+.hero-figure .sliders { padding: 12px 24px 16px; gap: 16px 32px; }
+.hero-figure .slider { flex: 1 1 200px; }
+
+.scenarios h2, .ask h2 { font: 400 32px/40px var(--serif); }
+.scenario-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; margin-top: 16px; }
+.scenario { display: block; width: 100%; padding: 20px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.scenario-title { display: block; font-size: 18px; font-weight: 500; text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color 150ms var(--ease); }
+.scenario:hover .scenario-title { text-decoration-color: var(--accent); }
+.scenario-preview { display: block; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+
+.ask { margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--ink); }
+.ask-row { display: flex; align-items: center; gap: 12px; margin-top: 16px; font: 400 24px/32px var(--serif); }
+.ask-row input { flex: 1; min-width: 0; height: 48px; border: 0; border-bottom: 1px solid var(--ink-3); border-radius: 0; background: none; }
+.ask-row input::placeholder { color: var(--ink-3); opacity: 1; }
+.ask-row input:focus { outline: 0; border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+.ask-row button { font: 500 16px/24px var(--sans); }
+footer { margin-top: 80px; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+
+/* ---------- scenario page ---------- */
+#page-sim.active { display: flex; flex-direction: column; }
+.sim-bar { display: flex; align-items: center; gap: 20px; padding: 16px 32px; }
+.sim-bar h1 { font: 400 28px/32px var(--serif); text-wrap: balance; }
+.sim-bar .btn-quiet { height: 36px; padding: 0 16px; }
+#page-sim > .sliders { padding: 12px 32px 16px; border-bottom: 1px solid var(--line); }
+.notice:not(:empty) { padding: 12px 32px; background: var(--raised); font-size: 14px; line-height: 20px; color: var(--ink-2); }
+
+/* ---------- sliders ---------- */
+.sliders { display: flex; flex-wrap: wrap; gap: 16px 48px; }
+.slider { flex: 0 1 280px; }
+.slider label { display: block; font-size: 14px; line-height: 20px; font-weight: 500; }
+.slider-ends { display: flex; justify-content: space-between; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.slider input { display: block; width: 100%; height: 24px; accent-color: var(--ink); cursor: pointer; }
+
+/* ---------- the map ---------- */
+.map { position: relative; flex: 1; overflow: auto; }
+.map-space { position: relative; margin: 0 auto; }
+.connectors { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.connector { fill: none; stroke: var(--ink-3); stroke-width: calc(1.5px * var(--strength, 1)); animation: appear 400ms var(--ease) var(--wait, 0ms) backwards; transition: stroke 180ms var(--ease); }
+@keyframes appear { from { opacity: 0; } }
+.connector[data-strength="stronger"] { stroke: var(--accent); }
+.connector[data-strength="weaker"] { stroke-dasharray: 4 4; }
+
+.node { position: absolute; width: 148px; padding: 12px; border: 1px solid var(--ink-3); border-radius: 8px; background: var(--card); text-align: center; transform: translate(-50%, -50%); animation: appear 300ms var(--ease) var(--wait, 0ms) backwards; transition: border-color 180ms var(--ease), background-color 150ms var(--ease); }
+.node:hover { background: var(--raised); }
+.node-title { display: block; font-size: 14px; line-height: 18px; font-weight: 500; }
+.node-strength { display: block; margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.node[data-depth="0"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.node[data-depth="0"]:hover { background: #3a332b; }
+.node[data-strength="stronger"] { border-color: var(--accent); }
+.node[data-strength="stronger"] .node-strength { color: var(--accent); font-weight: 500; }
+.node[data-strength="weaker"] { border-style: dashed; }
+.node.active { background: var(--raised); outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- details ---------- */
+.panel { position: fixed; inset: 0 0 0 auto; z-index: 10; width: min(400px, 92vw); padding: 16px 32px 48px; overflow-y: auto; background: var(--card); border-left: 1px solid var(--line); box-shadow: 0 8px 24px rgba(31, 27, 22, 0.1); transform: translateX(110%); visibility: hidden; transition: transform 300ms var(--ease), visibility 300ms; }
+.panel.open { transform: none; visibility: visible; transition: transform 300ms var(--ease); } /* visible at once, so it can take the focus */
+.panel > .btn-quiet { display: block; height: 36px; padding: 0 16px; margin-left: auto; }
+.panel h2 { font: 400 28px/32px var(--serif); margin-top: 16px; }
+.panel h3 { margin: 24px 0 4px; font-size: 14px; line-height: 20px; font-weight: 600; }
+.panel p, .panel li { font-size: 15px; line-height: 24px; color: var(--ink-2); }
+.panel ul { padding-left: 20px; }
+.panel .change { margin-top: 4px; color: var(--ink); }
+
+/* ---------- waiting for the AI ---------- */
+.loading { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center; background: var(--paper); opacity: 0; visibility: hidden; transition: opacity 200ms var(--ease); }
+.loading.visible { opacity: 1; visibility: visible; }
+.loading-title { font: 400 32px/40px var(--serif); }
+#ai-loading-sub { margin-top: 8px; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 24px 0 64px; }
+  .hero h1 { font-size: 44px; }
+  .scenario-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .landing { padding: 0 20px 40px; }
+  .sim-bar, #page-sim > .sliders { padding-left: 20px; padding-right: 20px; }
+  .sim-bar h1 { font-size: 20px; line-height: 24px; }
+  .slider { flex: 1 1 100%; }
+  .ask-row { flex-wrap: wrap; }
+  .ask-row input { flex: 1 1 180px; }
+  .node { width: 136px; padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation: none !important; }
+}
